@@ -1,0 +1,113 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>react-leaflet-d3 Ping Example for React Leaflet v5</title>
+		<meta name="description" content="https://github.com/mhasbie/react-leaflet-d3">
+
+		<link href="https://fonts.googleapis.com/css?family=Lato:300,400,400italic,700,700italic" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+		<style>
+			.leaflet-container {
+				position: absolute;
+				top: 50px;
+				bottom: 0;
+				left: 0;
+				right: 0;
+			}
+
+			button {
+				position: relative;
+				z-index: 1000;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="container"></div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.16.0/d3.min.js"></script>
+		<script src="https://unpkg.com/d3-hexbin@0.2.2/build/d3-hexbin.min.js"></script>
+		<script src="../node_modules/@asymmetrik/leaflet-d3/dist/leaflet-d3.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
+		<script type="text/babel" data-type="module" data-presets="env,react">
+			import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'https://esm.sh/react@19.2.3';
+			import { createRoot } from 'https://esm.sh/react-dom@19.2.3/client';
+			import { MapContainer, TileLayer, useMap } from 'https://esm.sh/react-leaflet@5.0.0?deps=react@19.2.3,react-dom@19.2.3,leaflet@1.9.4';
+			import L from 'https://esm.sh/leaflet@1.9.4';
+
+			const PingLayer = forwardRef(function PingLayer(props, ref) {
+				const map = useMap();
+				const layerRef = useRef(null);
+
+				useImperativeHandle(ref, () => ({
+					ping(coordinates, customClass) {
+						layerRef.current.ping(coordinates, customClass);
+					}
+				}), []);
+
+				useEffect(() => {
+					const layer = L.pingLayer(props);
+					layerRef.current = layer;
+					layer.addTo(map);
+
+					return () => {
+						map.removeLayer(layer);
+						layerRef.current = null;
+					};
+				}, [map]);
+
+				return null;
+			});
+
+			function SimpleExample() {
+				const pingRef = useRef(null);
+				const randomCoordinates = [
+					[101.448205, 2.935403],
+					[139.16909728, 27.42601622],
+					[171.39610621, 35.19390889],
+					[73.8571851, 36.91240205],
+					[27.92490639, 35.33129399],
+					[21.59706067, -24.43763408],
+					[33.69895129, 28.65576877],
+					[98.02207926, -26.04906535],
+					[83.99359384, -11.10758864],
+					[60.95785004, 9.92946478],
+					[92.34819791, 31.25754795]
+				];
+
+				function ping() {
+					const random = Math.floor(Math.random() * randomCoordinates.length);
+					pingRef.current.ping(randomCoordinates[random]);
+				}
+
+				const options = {
+					colorScaleExtent: [1, undefined],
+					radiusScaleExtent: [1, undefined],
+					colorRange: ['#f7fbff', '#ff0000'],
+					radiusRange: [3, 50]
+				};
+
+				return (
+					<div>
+						<button onClick={ping}>Ping!</button>
+						<MapContainer
+							center={[2.935403, 101.448205]}
+							zoom={1}
+							minZoom={1}
+							maxZoom={22}
+							style={{ height: '100%', width: '100%' }}
+						>
+							<TileLayer
+								attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+								url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+							/>
+							<PingLayer {...options} ref={pingRef} />
+						</MapContainer>
+					</div>
+				);
+			}
+
+			createRoot(document.getElementById('container')).render(<SimpleExample />);
+		</script>
+	</body>
+</html>
