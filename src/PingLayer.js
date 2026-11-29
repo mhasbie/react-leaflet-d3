@@ -1,18 +1,34 @@
-import { MapLayer } from 'react-leaflet';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { useMap } from 'react-leaflet';
 import L from 'leaflet';
 import '@asymmetrik/leaflet-d3';
 import './ping.css';
 
-export default class PingLayer extends MapLayer {
-	createLeafletElement(props) {
-		return L.pingLayer(props);
-	}
+const PingLayer = forwardRef(function PingLayer(props, ref) {
+	const map = useMap();
+	const layerRef = useRef(null);
 
-	componentDidMount() {
-		super.componentDidMount();
-	}
+	useImperativeHandle(ref, () => ({
+		ping(coordinates, customClass) {
+			layerRef.current.ping(coordinates, customClass);
+		},
+		get leafletElement() {
+			return layerRef.current;
+		}
+	}), []);
 
-	ping(coordinates, customClass) {
-		this.leafletElement.ping(coordinates, customClass);
-	}
-}
+	useEffect(() => {
+		const layer = L.pingLayer(props);
+		layerRef.current = layer;
+		layer.addTo(map);
+
+		return () => {
+			map.removeLayer(layer);
+			layerRef.current = null;
+		};
+	}, [map]);
+
+	return null;
+});
+
+export default PingLayer;

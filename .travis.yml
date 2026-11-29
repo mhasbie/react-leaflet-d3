@@ -12,7 +12,5 @@ before_script:
   - npm run build
 script:
   - npm run test
-before_install:
-  - npm i -g npm@6.4.1
 node_js:
-  - "8"
+  - "20"
