@@ -1,6 +1,11 @@
 react-leaflet-d3 Changelog
 =========================
 
+## 3.0.1
+
+* Add an ESM distribution with named `HexbinLayer` and `PingLayer` exports for browser/CDN imports
+* Update demos and examples to use `react-leaflet-d3@3.0.1`
+
 ## 3.0.0
 
 * Replace deprecated `@asymmetrik/leaflet-d3` with `@bluehalo/leaflet-d3` 6.x; D3 v7 is required and D3 v5 is no longer supported
