@@ -7,7 +7,7 @@ coverage/
 __tests__/
 
 #Files
-.babelrc
+babel.config.js
 .npmignore
 .gitignore
 .travis.yml

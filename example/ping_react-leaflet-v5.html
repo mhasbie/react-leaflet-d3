@@ -1,0 +1,100 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>react-leaflet-d3 Ping Example for React Leaflet v5</title>
+		<meta name="description" content="https://github.com/mhasbie/react-leaflet-d3">
+
+		<script type="importmap">
+		{
+			"imports": {
+				"react": "https://esm.sh/react@19.2.3",
+				"react-dom": "https://esm.sh/react-dom@19.2.3?external=react",
+				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client?external=react",
+				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0?external=react,react-dom,leaflet",
+				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core@3.0.0?external=react,react-dom,leaflet",
+				"leaflet": "https://esm.sh/leaflet@1.9.4",
+				"d3": "https://esm.sh/d3@7.9.2",
+				"d3-hexbin": "https://esm.sh/d3-hexbin@0.2.2?external=d3",
+				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.0/?external=react,react-dom,react-leaflet,leaflet,d3,d3-hexbin,@react-leaflet/core"
+			}
+		}
+		</script>
+		<link href="https://fonts.googleapis.com/css?family=Lato:300,400,400italic,700,700italic" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+		<style>
+			.leaflet-container {
+				position: absolute;
+				top: 50px;
+				bottom: 0;
+				left: 0;
+				right: 0;
+			}
+
+			button {
+				position: relative;
+				z-index: 1000;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="container"></div>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
+		<script type="text/babel" data-type="module" data-presets="react">
+			import React, { useRef } from 'react';
+			import { createRoot } from 'react-dom/client';
+			import { MapContainer, TileLayer } from 'react-leaflet';
+			import { PingLayer } from 'react-leaflet-d3';
+
+			function SimpleExample() {
+				const pingRef = useRef(null);
+				const randomCoordinates = [
+					[101.448205, 2.935403],
+					[139.16909728, 27.42601622],
+					[171.39610621, 35.19390889],
+					[73.8571851, 36.91240205],
+					[27.92490639, 35.33129399],
+					[21.59706067, -24.43763408],
+					[33.69895129, 28.65576877],
+					[98.02207926, -26.04906535],
+					[83.99359384, -11.10758864],
+					[60.95785004, 9.92946478],
+					[92.34819791, 31.25754795]
+				];
+
+				function ping() {
+					const random = Math.floor(Math.random() * randomCoordinates.length);
+					pingRef.current.ping(randomCoordinates[random]);
+				}
+
+				const options = {
+					colorScaleExtent: [1, undefined],
+					radiusScaleExtent: [1, undefined],
+					colorRange: ['#f7fbff', '#ff0000'],
+					radiusRange: [3, 50]
+				};
+
+				return (
+					<div>
+						<button onClick={ping}>Ping!</button>
+						<MapContainer
+							center={[2.935403, 101.448205]}
+							zoom={1}
+							minZoom={1}
+							maxZoom={22}
+							style={{ height: '100%', width: '100%' }}
+						>
+							<TileLayer
+								attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+								url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+							/>
+							<PingLayer {...options} ref={pingRef} />
+						</MapContainer>
+					</div>
+				);
+			}
+
+			createRoot(document.getElementById('container')).render(<SimpleExample />);
+		</script>
+	</body>
+</html>

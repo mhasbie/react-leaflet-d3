@@ -1,0 +1,80 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>react-leaflet-d3 Hexbin Example for React Leaflet v5</title>
+		<meta name="description" content="https://github.com/mhasbie/react-leaflet-d3">
+
+		<script type="importmap">
+		{
+			"imports": {
+				"react": "https://esm.sh/react@19.2.3",
+				"react-dom": "https://esm.sh/react-dom@19.2.3?external=react",
+				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client?external=react",
+				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0?external=react,react-dom,leaflet",
+				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core@3.0.0?external=react,react-dom,leaflet",
+				"leaflet": "https://esm.sh/leaflet@1.9.4",
+				"d3": "https://esm.sh/d3@7.9.2",
+				"d3-hexbin": "https://esm.sh/d3-hexbin@0.2.2?external=d3",
+				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.0/?external=react,react-dom,react-leaflet,leaflet,d3,d3-hexbin,@react-leaflet/core"
+			}
+		}
+		</script>
+		<link href="https://fonts.googleapis.com/css?family=Lato:300,400,400italic,700,700italic" rel="stylesheet">
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
+		<style>
+			.leaflet-container {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				left: 0;
+				right: 0;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="container"></div>
+
+		<script src="./data.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
+		<script type="text/babel" data-type="module" data-presets="react">
+			import React from 'react';
+			import { createRoot } from 'react-dom/client';
+			import { MapContainer, TileLayer } from 'react-leaflet';
+			import { HexbinLayer } from 'react-leaflet-d3';
+
+			function SimpleExample() {
+				const center = [2.935403, 101.448205];
+				const options = {
+					radius: 12,
+					opacity: 0.5,
+					duration: 200,
+					colorScaleExtent: [1, undefined],
+					radiusScaleExtent: [1, undefined],
+					colorDomain: null,
+					radiusDomain: null,
+					colorRange: ['#f7fbff', '#08306b'],
+					radiusRange: [5, 12],
+					pointerEvents: 'all'
+				};
+
+				return (
+					<MapContainer
+						center={center}
+						zoom={10}
+						minZoom={1}
+						maxZoom={22}
+						style={{ height: '100%', width: '100%' }}
+					>
+						<TileLayer
+							attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+							url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+						/>
+						<HexbinLayer {...options} data={data} />
+					</MapContainer>
+				);
+			}
+
+			createRoot(document.getElementById('container')).render(<SimpleExample />);
+		</script>
+	</body>
+</html>

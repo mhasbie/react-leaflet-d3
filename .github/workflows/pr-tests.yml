@@ -1,0 +1,66 @@
+name: PR Tests
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  test-unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: React Leaflet 4
+            react: "18.3.1"
+            react_dom: "18.3.1"
+            react_leaflet: "4.2.1"
+            react_leaflet_core: "2.1.0"
+          - name: React Leaflet 5
+            react: "19.2.3"
+            react_dom: "19.2.3"
+            react_leaflet: "5.0.0"
+            react_leaflet_core: "3.0.0"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install ${{ matrix.name }} compatibility versions
+        run: npm install --no-save --package-lock=false --legacy-peer-deps react@${{ matrix.react }} react-dom@${{ matrix.react_dom }} react-leaflet@${{ matrix.react_leaflet }} @react-leaflet/core@${{ matrix.react_leaflet_core }}
+
+      - name: Run unit tests
+        run: npm run test:unit
+
+  test-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npm run test:e2e
