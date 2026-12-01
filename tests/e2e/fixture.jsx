@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MapContainer, useMap } from 'react-leaflet';
+import { LayersControl, MapContainer, useMap } from 'react-leaflet';
 import { HexbinLayer, PingLayer } from '../../src';
 import 'leaflet/dist/leaflet.css';
 import './fixture.css';
@@ -14,16 +14,17 @@ const data = {
 	]
 };
 
-function MapProbe({ hexbinRef, pingRef }) {
+function MapProbe({ hexbinRef, secondHexbinRef, pingRef }) {
 	const map = useMap();
 
 	useEffect(() => {
 		window.fixture = {
 			map,
 			hexbinLayer: hexbinRef.current.leafletElement,
+			secondHexbinLayer: secondHexbinRef.current.leafletElement,
 			pingLayer: pingRef.current.leafletElement
 		};
-	}, [map, hexbinRef, pingRef]);
+	}, [map, hexbinRef, secondHexbinRef, pingRef]);
 
 	return null;
 }
@@ -31,6 +32,7 @@ function MapProbe({ hexbinRef, pingRef }) {
 function Fixture() {
 	const [layersMounted, setLayersMounted] = useState(true);
 	const hexbinRef = useRef(null);
+	const secondHexbinRef = useRef(null);
 	const pingRef = useRef(null);
 	const layerOptions = {
 		radius: 12,
@@ -65,11 +67,33 @@ function Fixture() {
 			>
 				{layersMounted && (
 					<>
-						<HexbinLayer {...layerOptions} data={data} ref={hexbinRef} />
+						<LayersControl position="topright">
+							<LayersControl.Overlay checked name="Hexbin 1">
+								<HexbinLayer {...layerOptions} data={data} ref={hexbinRef} />
+							</LayersControl.Overlay>
+							<LayersControl.Overlay checked={false} name="Hexbin 2">
+								<HexbinLayer
+									{...layerOptions}
+									data={{
+										type: 'FeatureCollection',
+										features: [
+											{ type: 'Feature', geometry: { type: 'Point', coordinates: [102, 3] } }
+										]
+									}}
+									ref={secondHexbinRef}
+								/>
+							</LayersControl.Overlay>
+						</LayersControl>
 						<PingLayer {...pingOptions} ref={pingRef} />
 					</>
 				)}
-				<MapProbe hexbinRef={hexbinRef} pingRef={pingRef} />
+				{layersMounted && (
+					<MapProbe
+						hexbinRef={hexbinRef}
+						secondHexbinRef={secondHexbinRef}
+						pingRef={pingRef}
+					/>
+				)}
 			</MapContainer>
 		</>
 	);

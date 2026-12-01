@@ -1,42 +1,48 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
-import { useMap } from 'react-leaflet';
+import React, { forwardRef, useImperativeHandle, useRef } from 'react';
+import { createElementObject, createLayerComponent } from '@react-leaflet/core';
 import L from 'leaflet';
 import '@asymmetrik/leaflet-d3';
 import './hexbin.css';
 
-const HexbinLayer = forwardRef(function HexbinLayer(props, ref) {
-	const map = useMap();
-	const layerRef = useRef(null);
+function getPointCoordinates(data) {
+	if (!data || !Array.isArray(data.features)) return [];
 
-	useImperativeHandle(ref, () => ({
-		get leafletElement() {
-			return layerRef.current;
-		}
-	}), []);
-
-	useEffect(() => {
-		const { data, tooltip } = props;
-		const layer = L.hexbinLayer(props).hoverHandler(L.HexbinHoverHandler.tooltip(tooltip));
-		const points = data.features.filter((feature) =>
+	return data.features
+		.filter((feature) =>
 			feature &&
 			feature.geometry &&
 			typeof feature.geometry === 'object' &&
 			feature.geometry.type === 'Point'
-		);
-		const coordinates = points.map((feature) => feature.geometry.coordinates);
+		)
+		.map((feature) => feature.geometry.coordinates);
+}
 
-		layerRef.current = layer;
-		layer.addTo(map);
+const LeafletHexbinLayer = createLayerComponent(
+	function createHexbinLayer(props, context) {
+		const { data, tooltip } = props;
+		const layer = L.hexbinLayer(props).hoverHandler(L.HexbinHoverHandler.tooltip(tooltip));
+		const coordinates = getPointCoordinates(data);
+
 		if (coordinates.length) layer.data(coordinates);
+		else layer.data([]);
 
-		return () => {
-			layer.data(null);
-			map.removeLayer(layer);
-			layerRef.current = null;
-		};
-	}, [map]);
+		return createElementObject(layer, context);
+	},
+	function updateHexbinLayer(layer, props) {
+		layer.data(getPointCoordinates(props.data));
+	}
+);
 
-	return null;
+const HexbinLayer = forwardRef(function HexbinLayer(props, ref) {
+	const leafletRef = useRef(null);
+
+	useImperativeHandle(ref, () => ({
+		get leafletElement() {
+			return leafletRef.current;
+		}
+	}), []);
+
+	return <LeafletHexbinLayer {...props} ref={leafletRef} />;
 });
 
 export default HexbinLayer;

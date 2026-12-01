@@ -58,4 +58,31 @@ describe('HexbinLayer', () => {
 
 		expect(layerRef.current.leafletElement.data()).toEqual([]);
 	});
+
+	it('updates data when the GeoJSON prop changes', () => {
+		const layerRef = createRef();
+		const wrapper = render(
+			<MapContainer center={[0, 0]} zoom={2} style={{ height: 400, width: 400 }}>
+				<HexbinLayer
+					ref={layerRef}
+					data={{ type: 'FeatureCollection', features: [
+						{ type: 'Feature', geometry: { type: 'Point', coordinates: [101, 3] } }
+					] }}
+				/>
+			</MapContainer>
+		);
+
+		wrapper.rerender(
+			<MapContainer center={[0, 0]} zoom={2} style={{ height: 400, width: 400 }}>
+				<HexbinLayer
+					ref={layerRef}
+					data={{ type: 'FeatureCollection', features: [
+						{ type: 'Feature', geometry: { type: 'Point', coordinates: [102, 4] } }
+					] }}
+				/>
+			</MapContainer>
+		);
+
+		expect(layerRef.current.leafletElement.data()).toEqual([[102, 4]]);
+	});
 });
