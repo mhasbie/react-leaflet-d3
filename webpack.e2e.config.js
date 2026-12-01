@@ -1,7 +1,7 @@
 const path = require('path');
 
 module.exports = {
-	mode: 'development',
+	mode: 'production',
 	entry: path.resolve(__dirname, 'tests/e2e/fixture.jsx'),
 	output: {
 		path: path.resolve(__dirname, 'tests/e2e/dist'),
@@ -22,6 +22,6 @@ module.exports = {
 		]
 	},
 	resolve: {
-		extensions: ['.js', '.jsx']
+		extensions: ['.js', '.jsx', '.mjs']
 	}
 };

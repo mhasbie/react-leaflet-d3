@@ -1,7 +1,7 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react';
 import { createElementObject, createLayerComponent } from '@react-leaflet/core';
 import L from 'leaflet';
-import '@asymmetrik/leaflet-d3';
+import '@bluehalo/leaflet-d3';
 import './hexbin.css';
 
 function getPointCoordinates(data) {

@@ -12,11 +12,14 @@
 		{
 			"imports": {
 				"react": "https://esm.sh/react@19.2.3/",
-				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
-				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0/",
-				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core",
+				"react-dom": "https://esm.sh/react-dom@19.2.3/?external=react",
+				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client?external=react",
+				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0?external=react,react-dom,leaflet,@react-leaflet/core",
+				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core@3.0.0?external=react,react-dom,leaflet",
 				"leaflet": "https://esm.sh/leaflet@1.9.4/",
-				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.0/"
+				"d3": "https://esm.sh/d3@7.9.2",
+				"d3-hexbin": "https://esm.sh/d3-hexbin@0.2.2?external=d3",
+				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.0/?external=react,react-dom,react-leaflet,leaflet,d3,d3-hexbin,@react-leaflet/core"
 			}
 		}
 		</script>
@@ -153,8 +156,8 @@
 		<header>
 			<h1>react-leaflet-d3</h1>
 			<p>
-				React wrappers for <a href="https://github.com/Asymmetrik/leaflet-d3">@asymmetrik/leaflet-d3</a>,
-				a collection of D3.js visualizations for Leaflet.
+				React wrappers for <a href="https://github.com/bluehalo/leaflet-d3">@bluehalo/leaflet-d3</a>,
+				a collection of D3.js visualizations for Leaflet. Requires D3 v7.
 			</p>
 			<a href="https://github.com/mhasbie/react-leaflet-d3">GitHub</a>
 			&middot;

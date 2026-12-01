@@ -6,7 +6,7 @@
 [![downloads](https://img.shields.io/npm/dt/react-leaflet-d3.svg?style=plastic)](http://npm-stat.com/charts.html?package=react-leaflet-d3&from=2018-01-01)
 [![MIT License](https://img.shields.io/npm/l/react-leaflet-d3.svg?style=plastic)](http://opensource.org/licenses/MIT)
 
-React wrappers for [@asymmetrik/leaflet-d3](https://github.com/Asymmetrik/leaflet-d3), a collection of D3.js visualizations for Leaflet.
+React wrappers for [@bluehalo/leaflet-d3](https://github.com/bluehalo/leaflet-d3), a collection of D3.js visualizations for Leaflet. This release requires D3 v7.
 
 Try the [live demo](https://mhasbie.github.io/react-leaflet-d3/).
 
@@ -23,7 +23,7 @@ Compatible with React 18 or 19 and React Leaflet 4 or 5.
 npm install react-leaflet-d3 react react-dom react-leaflet leaflet d3 d3-hexbin
 ```
 
-Customize the visualization styles using the [Leaflet D3 CSS guidance](https://github.com/Asymmetrik/leaflet-d3#styling-1).
+Customize the visualization styles using the [Leaflet D3 CSS guidance](https://github.com/bluehalo/leaflet-d3#styling).
 
 ## Usage
 
@@ -67,7 +67,7 @@ function Example({ geoJsonData }) {
 
 ## HexbinLayer options
 
-See the [Leaflet D3 hexbin options](https://github.com/Asymmetrik/leaflet-d3#options).
+See the [Leaflet D3 hexbin API](https://github.com/bluehalo/leaflet-d3/blob/master/docs/API.md#hexbins-api).
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ See the [Leaflet D3 hexbin options](https://github.com/Asymmetrik/leaflet-d3#opt
 
 ## PingLayer options and API
 
-See [Leaflet D3 ping options](https://github.com/Asymmetrik/leaflet-d3#options-1) and the [ping API](https://github.com/Asymmetrik/leaflet-d3#pinglayerpingvalue-).
+See the [Leaflet D3 ping API](https://github.com/bluehalo/leaflet-d3/blob/master/docs/API.md#pings-api).
 
 | Option | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -104,4 +104,4 @@ Merging a pull request into `master` runs the release workflow. Before merging a
 
 ## Credits and license
 
-Credit goes to the [Leaflet D3 contributors](https://github.com/Asymmetrik/leaflet-d3/graphs/contributors). This package is MIT licensed.
+Credit goes to the [Leaflet D3 contributors](https://github.com/bluehalo/leaflet-d3/graphs/contributors). This package is MIT licensed.

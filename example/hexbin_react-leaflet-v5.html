@@ -4,6 +4,21 @@
 		<title>react-leaflet-d3 Hexbin Example for React Leaflet v5</title>
 		<meta name="description" content="https://github.com/mhasbie/react-leaflet-d3">
 
+		<script type="importmap">
+		{
+			"imports": {
+				"react": "https://esm.sh/react@19.2.3",
+				"react-dom": "https://esm.sh/react-dom@19.2.3?external=react",
+				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client?external=react",
+				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0?external=react,react-dom,leaflet",
+				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core@3.0.0?external=react,react-dom,leaflet",
+				"leaflet": "https://esm.sh/leaflet@1.9.4",
+				"d3": "https://esm.sh/d3@7.9.2",
+				"d3-hexbin": "https://esm.sh/d3-hexbin@0.2.2?external=d3",
+				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.0/?external=react,react-dom,react-leaflet,leaflet,d3,d3-hexbin,@react-leaflet/core"
+			}
+		}
+		</script>
 		<link href="https://fonts.googleapis.com/css?family=Lato:300,400,400italic,700,700italic" rel="stylesheet">
 		<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" rel="stylesheet">
 		<style>
@@ -19,45 +34,13 @@
 	<body>
 		<div id="container"></div>
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/5.16.0/d3.min.js"></script>
-		<script src="https://unpkg.com/d3-hexbin@0.2.2/build/d3-hexbin.min.js"></script>
-		<script src="../node_modules/@asymmetrik/leaflet-d3/dist/leaflet-d3.js"></script>
 		<script src="./data.js"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
-		<script type="text/babel" data-type="module" data-presets="env,react">
-			import React, { forwardRef, useEffect, useRef } from 'https://esm.sh/react@19.2.3';
-			import { createRoot } from 'https://esm.sh/react-dom@19.2.3/client';
-			import { MapContainer, TileLayer, useMap } from 'https://esm.sh/react-leaflet@5.0.0?deps=react@19.2.3,react-dom@19.2.3,leaflet@1.9.4';
-			import L from 'https://esm.sh/leaflet@1.9.4';
-
-			const HexbinLayer = forwardRef(function HexbinLayer(props, ref) {
-				const map = useMap();
-				const layerRef = useRef(null);
-
-				useEffect(() => {
-					const layer = L.hexbinLayer(props).hoverHandler(L.HexbinHoverHandler.tooltip(props.tooltip));
-					const points = props.data.features.filter((feature) =>
-						feature &&
-						feature.geometry &&
-						typeof feature.geometry === 'object' &&
-						feature.geometry.type === 'Point'
-					);
-					const coordinates = points.map((feature) => feature.geometry.coordinates);
-
-					layerRef.current = layer;
-					layer.addTo(map);
-					if (coordinates.length) layer.data(coordinates);
-
-					return () => {
-						layer.data(null);
-						map.removeLayer(layer);
-						layerRef.current = null;
-					};
-				}, [map]);
-
-				return null;
-			});
+		<script type="text/babel" data-type="module" data-presets="react">
+			import React from 'react';
+			import { createRoot } from 'react-dom/client';
+			import { MapContainer, TileLayer } from 'react-leaflet';
+			import { HexbinLayer } from 'react-leaflet-d3';
 
 			function SimpleExample() {
 				const center = [2.935403, 101.448205];

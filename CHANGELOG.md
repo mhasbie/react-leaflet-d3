@@ -3,6 +3,7 @@ react-leaflet-d3 Changelog
 
 ## 3.0.0
 
+* Replace deprecated `@asymmetrik/leaflet-d3` with `@bluehalo/leaflet-d3` 6.x; D3 v7 is required and D3 v5 is no longer supported
 * Migrate PingLayer and HexbinLayer to the React Leaflet v4/v5 hook API
 * Fix layer mounting, LayersControl toggling, and unmount cleanup
 * Fix HexbinLayer data updates and safely handle empty or invalid GeoJSON data
