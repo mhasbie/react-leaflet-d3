@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="Source debug page for react-leaflet-d3">
+		<title>react-leaflet-d3 source debug</title>
+
+		<script type="importmap">
+		{
+			"imports": {
+				"react": "https://esm.sh/react@19.2.3",
+				"react-dom": "https://esm.sh/react-dom@19.2.3?external=react",
+				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client?external=react",
+				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0?external=react,react-dom,leaflet",
+				"leaflet": "https://esm.sh/leaflet@1.9.4",
+				"@asymmetrik/leaflet-d3": "https://esm.sh/@asymmetrik/leaflet-d3@4.3.2?external=leaflet"
+			}
+		}
+		</script>
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+		<link rel="stylesheet" href="../src/hexbin.css">
+		<link rel="stylesheet" href="../src/ping.css">
+		<style>
+			body {
+				margin: 0;
+				padding: 24px;
+				font-family: Arial, Helvetica, sans-serif;
+				color: #202124;
+			}
+
+			main {
+				max-width: 1200px;
+				margin: 0 auto;
+			}
+
+			#map {
+				height: min(68vh, 640px);
+				min-height: 380px;
+				border: 1px solid #ccc;
+			}
+
+			.controls {
+				display: flex;
+				align-items: center;
+				gap: 12px;
+				margin: 16px 0;
+			}
+
+			#error {
+				color: #b00020;
+				white-space: pre-wrap;
+			}
+		</style>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"></script>
+		<script src="./data.js"></script>
+	</head>
+	<body>
+		<main>
+			<h1>react-leaflet-d3 source debug</h1>
+			<p>
+				Loads <code>HexbinLayer.js</code> and <code>PingLayer.js</code> directly from
+				<code>src/</code>. Serve the repository root over HTTP before opening this page.
+			</p>
+			<div class="controls">
+				<button id="ping" type="button" disabled>Ping a sample point</button>
+				<span id="status" role="status">Loading source modules…</span>
+			</div>
+			<div id="root"></div>
+			<pre id="error" role="alert"></pre>
+		</main>
+
+		<script type="module">
+			import React, { StrictMode, useRef } from 'react';
+			import { createRoot } from 'react-dom/client';
+			import { MapContainer, TileLayer } from 'react-leaflet';
+			import * as LeafletModule from 'leaflet';
+
+			const errorOutput = document.getElementById('error');
+			const statusOutput = document.getElementById('status');
+			const pingButton = document.getElementById('ping');
+			const leaflet = LeafletModule.default || LeafletModule;
+			window.L = leaflet;
+
+			async function loadSourceModule(filename) {
+				const sourceUrl = new URL(`../src/${filename}`, window.location.href);
+				const response = await fetch(sourceUrl);
+				if (!response.ok) {
+					throw new Error(`Unable to load ${sourceUrl.pathname} (${response.status})`);
+				}
+
+				const source = await response.text();
+				const { code } = Babel.transform(source, {
+					filename,
+					presets: [['env', { modules: false }], 'react'],
+					plugins: [{
+						visitor: {
+							ImportDeclaration(path) {
+								if (path.node.source.value.endsWith('.css')) path.remove();
+							}
+						}
+					}],
+					sourceMaps: 'inline'
+				});
+				const blobUrl = URL.createObjectURL(new Blob(
+					[`${code}\n//# sourceURL=src/${filename}`],
+					{ type: 'text/javascript' }
+				));
+
+				try {
+					return await import(blobUrl);
+				} finally {
+					URL.revokeObjectURL(blobUrl);
+				}
+			}
+
+			function DebugApp({ HexbinLayer, PingLayer }) {
+				const pingRef = useRef(null);
+				const points = window.data.features.filter((feature) =>
+					feature &&
+					feature.geometry &&
+					feature.geometry.type === 'Point'
+				);
+
+				pingButton.onclick = () => {
+					const point = points[Math.floor(Math.random() * points.length)];
+					pingRef.current.ping(point.geometry.coordinates);
+					statusOutput.textContent = `Pinged [${point.geometry.coordinates.join(', ')}]`;
+				};
+				pingButton.disabled = points.length === 0;
+
+				return React.createElement(StrictMode, null,
+					React.createElement(MapContainer, {
+						center: [2.935403, 101.448205],
+						zoom: 10,
+						minZoom: 1,
+						maxZoom: 22,
+						id: 'map'
+					},
+						React.createElement(TileLayer, {
+							attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+							url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'
+						}),
+						React.createElement(HexbinLayer, {
+							data: window.data,
+							opacity: 0.6,
+							colorRange: ['#f7fbff', '#08306b'],
+							radiusRange: [5, 12]
+						}),
+						React.createElement(PingLayer, {
+							ref: pingRef,
+							radiusRange: [3, 50]
+						})
+					)
+				);
+			}
+
+			async function start() {
+				const [{ default: HexbinLayer }, { default: PingLayer }] = await Promise.all([
+					loadSourceModule('HexbinLayer.js'),
+					loadSourceModule('PingLayer.js')
+				]);
+				createRoot(document.getElementById('root')).render(
+					React.createElement(DebugApp, { HexbinLayer, PingLayer })
+				);
+				statusOutput.textContent = `Loaded ${window.data.features.length} sample features from example/data.js.`;
+			}
+
+			start().catch((error) => {
+				errorOutput.textContent = error.stack || error.message;
+				throw error;
+			});
+		</script>
+	</body>
+</html>
