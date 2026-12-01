@@ -77,9 +77,12 @@ See the [Leaflet D3 hexbin API](https://github.com/bluehalo/leaflet-d3/blob/mast
 | `duration` | `int` | `200` | Transition duration. |
 | `colorScaleExtent` | `array` | `[1, undefined]` | Color scale extent. |
 | `radiusScaleExtent` | `array` | `[1, undefined]` | Radius scale extent. |
+| `colorDomain` | `array` or `null` | `null` | Optional fixed D3 color scale domain. |
+| `radiusDomain` | `array` or `null` | `null` | Optional fixed D3 radius scale domain. |
 | `colorRange` | `array` | `['#f7fbff', '#08306b']` | Hexbin fill color range. |
 | `radiusRange` | `array` | `[4, 12]` | Hexbin size range. |
 | `pointerEvents` | `string` | `all` | CSS `pointer-events` value for hexbins. |
+| `tooltip` | `string` or `function` | `undefined` | Feature property name or tooltip function. |
 
 ## PingLayer options and API
 
@@ -91,12 +94,15 @@ See the [Leaflet D3 ping API](https://github.com/bluehalo/leaflet-d3/blob/master
 | `fps` | `int` | `32` | Target animation frame rate. |
 | `opacityRange` | `array` | `[1, 0]` | Opacity range as pings age. |
 | `radiusRange` | `array` | `[3, 15]` | Radius range as pings age. |
+| `radiusScaleFactor` | `function` | `() => 1` | Per-ping radius scale factor. |
 
 Call `pingRef.current.ping(coordinates, cssClassName)` to add pings. Coordinates use `[longitude, latitude]` pairs.
 
 ## Tests
 
 Run the unit tests with `npm run test:unit` and the browser tests with `npm run test:e2e`. The Playwright tests require Chromium; install it with `npx playwright install chromium`. Run both suites with `npm run test:all`.
+
+Run `npm run build:demo` to regenerate the bundle served by GitHub Pages after changing the demo source.
 
 ## Releases
 

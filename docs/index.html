@@ -8,23 +8,6 @@
 
 		<title>react-leaflet-d3 Demo</title>
 
-		<script type="importmap">
-		{
-			"imports": {
-				"react": "https://esm.sh/react@19.2.3/",
-				"react-dom": "https://esm.sh/react-dom@19.2.3/?external=react",
-				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client?external=react",
-				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0?external=react,react-dom,leaflet,@react-leaflet/core",
-				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core@3.0.0?external=react,react-dom,leaflet",
-				"leaflet": "https://esm.sh/leaflet@1.9.4/",
-				"d3": "https://esm.sh/d3@7.9.2",
-				"d3-hexbin": "https://esm.sh/d3-hexbin@0.2.2?external=d3",
-				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.1/?external=react,react-dom,react-leaflet,leaflet,d3,d3-hexbin,@react-leaflet/core"
-			}
-		}
-		</script>
-
-		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 		<style>
 			* {
 				box-sizing: border-box;
@@ -63,6 +46,66 @@
 				max-width: 1120px;
 				margin: 2rem auto;
 				padding: 0 1.25rem;
+			}
+
+			.docs-section {
+				margin: 2.5rem 0;
+			}
+
+			.docs-section h2 {
+				margin-bottom: 0.75rem;
+				padding-bottom: 0.5rem;
+				border-bottom: 1px solid #dee2e6;
+			}
+
+			.codepen-grid {
+				margin-top: 1rem;
+			}
+
+			.codepen-grid iframe {
+				width: 100%;
+				height: 500px;
+				border: 0;
+			}
+
+			@media (max-width: 768px) {
+				.codepen-grid iframe {
+					height: 420px;
+				}
+			}
+
+			pre {
+				overflow-x: auto;
+				padding: 1rem;
+				border-radius: 0.25rem;
+				background: #212529;
+				color: #f8f9fa;
+				line-height: 1.5;
+			}
+
+			.options-table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+
+			.options-table th,
+			.options-table td {
+				padding: 0.65rem;
+				border: 1px solid #dee2e6;
+				text-align: left;
+				vertical-align: top;
+			}
+
+			.options-table th {
+				background: #f8f9fa;
+			}
+
+			.options-table code {
+				white-space: nowrap;
+			}
+
+			.options-wrapper {
+				overflow-x: auto;
 			}
 
 			.ping-controls {
@@ -140,12 +183,6 @@
 				height: 100%;
 			}
 
-			.load-error {
-				padding: 1rem;
-				color: #842029;
-				background: #f8d7da;
-			}
-
 			footer {
 				padding: 1.25rem;
 				text-align: center;
@@ -164,12 +201,132 @@
 			<a href="https://www.npmjs.com/package/react-leaflet-d3">npm</a>
 		</header>
 		<main>
+			<h2>Live demo</h2>
 			<div id="container"></div>
+			
+			<section class="docs-section" id="demos">
+				<h2>Demos</h2>
+				<h3>Hexbin</h3>
+				<div class="codepen-grid">
+					<iframe
+						title="react-leaflet-d3 Hexbin example"
+						src="https://codepen.io/m_hasbie/embed/ramoZmo?default-tab=result%2Chtml&theme-id=light"
+						loading="lazy"
+						allowfullscreen
+					></iframe>
+				</div>
+
+				<h3>Ping</h3>
+				<div class="codepen-grid">
+					<iframe
+						title="react-leaflet-d3 Ping example"
+						src="https://codepen.io/m_hasbie/embed/pvPqOPK?default-tab=result%2Chtml&theme-id=light"
+						loading="lazy"
+						allowfullscreen
+					></iframe>
+				</div>
+			</section>
+
+			<section class="docs-section" id="installation">
+				<h2>Installation</h2>
+				<pre><code>npm install react-leaflet-d3 react react-dom react-leaflet leaflet d3 d3-hexbin</code></pre>
+				<p>
+					This package supports React 18 or 19 and React-Leaflet 4 or 5.
+					Import Leaflet's CSS and customize visualization styles using the
+					<a href="https://github.com/bluehalo/leaflet-d3#styling"> Leaflet D3 CSS guidance</a>.
+				</p>
+			</section>
+
+			<section class="docs-section" id="usage">
+				<h2>Usage</h2>
+				<pre><code>import { useRef } from 'react';
+import { MapContainer, TileLayer } from 'react-leaflet';
+import { HexbinLayer, PingLayer } from 'react-leaflet-d3';
+import 'leaflet/dist/leaflet.css';
+
+function Example({ geoJsonData }) {
+	const pingRef = useRef(null);
+
+	return (
+		&lt;&gt;
+			&lt;button onClick={() =&gt; pingRef.current.ping([101.448205, 2.935403])}&gt;
+				Ping
+			&lt;/button&gt;
+			&lt;MapContainer center={[2.935403, 101.448205]} zoom={10} style={{ height: '400px' }}&gt;
+				&lt;TileLayer
+					url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+					attribution="&amp;copy; OpenStreetMap contributors"
+				/&gt;
+				&lt;HexbinLayer
+					data={geoJsonData}
+					colorRange={['#f7fbff', '#ff0000']}
+					radiusRange={[5, 12]}
+				/&gt;
+				&lt;PingLayer ref={pingRef} radiusRange={[3, 50]} /&gt;
+			&lt;/MapContainer&gt;
+		&lt;/&gt;
+	);
+}</code></pre>
+				<p>
+					<code>geoJsonData</code> must be a GeoJSON FeatureCollection.
+					HexbinLayer uses Point features only. Ping coordinates use
+					<code>[longitude, latitude]</code> pairs.
+				</p>
+			</section>
+
+			<section class="docs-section" id="options">
+				<h2>Options</h2>
+				<h3>HexbinLayer</h3>
+				<p>
+					See the
+					<a href="https://github.com/bluehalo/leaflet-d3/blob/master/docs/API.md#hexbins-api"> Leaflet D3 hexbin API</a>.
+				</p>
+				<div class="options-wrapper">
+					<table class="options-table">
+						<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+						<tbody>
+							<tr><td><code>data</code></td><td><code>object</code></td><td><code>{}</code></td><td>Required GeoJSON FeatureCollection; Point features are used.</td></tr>
+							<tr><td><code>radius</code></td><td><code>int</code></td><td><code>12</code></td><td>Hexbin radius.</td></tr>
+							<tr><td><code>opacity</code></td><td><code>float</code></td><td><code>0.6</code></td><td>Layer opacity.</td></tr>
+							<tr><td><code>duration</code></td><td><code>int</code></td><td><code>200</code></td><td>Transition duration.</td></tr>
+							<tr><td><code>colorScaleExtent</code></td><td><code>array</code></td><td><code>[1, undefined]</code></td><td>Color scale extent.</td></tr>
+							<tr><td><code>radiusScaleExtent</code></td><td><code>array</code></td><td><code>[1, undefined]</code></td><td>Radius scale extent.</td></tr>
+							<tr><td><code>colorDomain</code></td><td><code>array | null</code></td><td><code>null</code></td><td>Optional fixed D3 color scale domain.</td></tr>
+							<tr><td><code>radiusDomain</code></td><td><code>array | null</code></td><td><code>null</code></td><td>Optional fixed D3 radius scale domain.</td></tr>
+							<tr><td><code>colorRange</code></td><td><code>array</code></td><td><code>['#f7fbff', '#08306b']</code></td><td>Hexbin fill color range.</td></tr>
+							<tr><td><code>radiusRange</code></td><td><code>array</code></td><td><code>[4, 12]</code></td><td>Hexbin size range.</td></tr>
+							<tr><td><code>pointerEvents</code></td><td><code>string</code></td><td><code>all</code></td><td>CSS pointer-events value for hexbins.</td></tr>
+							<tr><td><code>tooltip</code></td><td><code>string | function</code></td><td><code>undefined</code></td><td>Feature property name or tooltip function.</td></tr>
+						</tbody>
+					</table>
+				</div>
+
+				<h3>PingLayer</h3>
+				<p>
+					See the
+					<a href="https://github.com/bluehalo/leaflet-d3/blob/master/docs/API.md#pings-api"> Leaflet D3 ping API</a>.
+				</p>
+				<div class="options-wrapper">
+					<table class="options-table">
+						<thead><tr><th>Option</th><th>Type</th><th>Default</th><th>Description</th></tr></thead>
+						<tbody>
+							<tr><td><code>duration</code></td><td><code>int</code></td><td><code>800</code></td><td>Ping animation duration.</td></tr>
+							<tr><td><code>fps</code></td><td><code>int</code></td><td><code>32</code></td><td>Target animation frame rate.</td></tr>
+							<tr><td><code>opacityRange</code></td><td><code>array</code></td><td><code>[1, 0]</code></td><td>Opacity range as pings age.</td></tr>
+							<tr><td><code>radiusRange</code></td><td><code>array</code></td><td><code>[3, 15]</code></td><td>Radius range as pings age.</td></tr>
+							<tr><td><code>radiusScaleFactor</code></td><td><code>function</code></td><td><code>() =&gt; 1</code></td><td>Per-ping radius scale factor.</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p>
+					Call <code>pingRef.current.ping([longitude, latitude], cssClassName)</code>
+					to add a ping. The CSS class name is optional.
+				</p>
+			</section>
 		</main>
 		<footer>&copy; M. Hasbie 2026</footer>
 
-		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
 		<script src="./data.js"></script>
-		<script type="text/babel" data-type="module" src="App.jsx"></script>
+		<script src="./demo.bundle.js"></script>
 	</body>
 </html>

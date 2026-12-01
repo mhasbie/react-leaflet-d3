@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
+import { HexbinLayer, PingLayer } from '../src';
+import 'leaflet/dist/leaflet.css';
 
 const randomCoordinates = [
 	[101.448205, 2.935403],
@@ -33,30 +35,11 @@ function PingRequest({ request, pingRef }) {
 }
 
 function App() {
-	const [HexbinLayer, setHexbinLayer] = useState(null);
-	const [PingLayer, setPingLayer] = useState(null);
-	const [loadError, setLoadError] = useState('');
 	const [latitude, setLatitude] = useState('2.935403');
 	const [longitude, setLongitude] = useState('101.448205');
 	const [pingError, setPingError] = useState('');
 	const [pingRequest, setPingRequest] = useState(null);
 	const pingRef = useRef(null);
-
-	useEffect(() => {
-		import('react-leaflet-d3')
-			.then((module) => {
-				if (!module.HexbinLayer || !module.PingLayer) {
-					throw new Error('The package must export both HexbinLayer and PingLayer.');
-				}
-
-				setHexbinLayer(() => module.HexbinLayer);
-				setPingLayer(() => module.PingLayer);
-			})
-			.catch((error) => {
-				console.error('Failed to load react-leaflet-d3.', error);
-				setLoadError(error.message || String(error));
-			});
-	}, []);
 
 	const options = {
 		radius: 12,
@@ -147,35 +130,27 @@ function App() {
 					<button type="button" className="button-secondary" onClick={chooseRandomCoordinate}>
 						Random coordinate
 					</button>
-					<button type="submit" disabled={!PingLayer || Boolean(loadError)}>
+					<button type="submit">
 						Ping
 					</button>
 				</div>
 				{pingError && <p className="ping-error" role="alert">{pingError}</p>}
 			</form>
 			<div className="map-frame">
-				{loadError ? (
-					<div className="load-error" role="alert">
-						Unable to load the demo layers. Check that the package version in the import map is published and available. {loadError}
-					</div>
-				) : HexbinLayer && PingLayer ? (
-					<MapContainer
-						center={[2.935403, 101.448205]}
-						zoom={10}
-						minZoom={1}
-						maxZoom={22}
-					>
-						<TileLayer
-							attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-							url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-						/>
-						<HexbinLayer {...options} data={window.data} />
-						<PingLayer {...pingOptions} ref={pingRef} />
-						<PingRequest request={pingRequest} pingRef={pingRef} />
-					</MapContainer>
-				) : (
-					<p role="status">Loading map...</p>
-				)}
+				<MapContainer
+					center={[2.935403, 101.448205]}
+					zoom={10}
+					minZoom={1}
+					maxZoom={22}
+				>
+					<TileLayer
+						attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+						url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+					/>
+					<HexbinLayer {...options} data={window.data} />
+					<PingLayer {...pingOptions} ref={pingRef} />
+					<PingRequest request={pingRequest} pingRef={pingRef} />
+				</MapContainer>
 			</div>
 		</div>
 	);
