@@ -1,6 +1,13 @@
 react-leaflet-d3 Changelog
 =========================
 
+## 3.0.2
+
+* Add a GitHub Pages demo with embedded Hexbin and Ping CodePen examples
+* Add installation, usage, and HexbinLayer/PingLayer option documentation to the GitHub Pages demo
+* Document missing `colorDomain`, `radiusDomain`, `tooltip`, and `radiusScaleFactor` options in README
+* Update the standalone React-Leaflet v5 examples to load `react-leaflet-d3@3.0.2`
+
 ## 3.0.1
 
 * Add an ESM distribution with named `HexbinLayer` and `PingLayer` exports for browser/CDN imports
