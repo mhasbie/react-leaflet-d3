@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="description" content="A live demo of react-leaflet-d3">
+		<meta name="author" content="M. Hasbie">
+
+		<title>react-leaflet-d3 Demo</title>
+
+		<script type="importmap">
+		{
+			"imports": {
+				"react": "https://esm.sh/react@19.2.3/",
+				"react-dom/client": "https://esm.sh/react-dom@19.2.3/client",
+				"react-leaflet": "https://esm.sh/react-leaflet@5.0.0/",
+				"@react-leaflet/core": "https://esm.sh/@react-leaflet/core",
+				"leaflet": "https://esm.sh/leaflet@1.9.4/",
+				"react-leaflet-d3": "https://esm.sh/react-leaflet-d3@3.0.0/"
+			}
+		}
+		</script>
+
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				color: #212529;
+				font-family: Arial, sans-serif;
+			}
+
+			header,
+			footer {
+				background: #212529;
+				color: #fff;
+			}
+
+			header {
+				padding: 2rem max(1.25rem, calc((100% - 1120px) / 2));
+			}
+
+			header h1 {
+				margin: 0 0 0.75rem;
+			}
+
+			header p {
+				color: #ced4da;
+				line-height: 1.5;
+			}
+
+			header a {
+				color: #fff;
+			}
+
+			main {
+				max-width: 1120px;
+				margin: 2rem auto;
+				padding: 0 1.25rem;
+			}
+
+			.ping-controls {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 1rem;
+				margin-bottom: 1rem;
+				padding: 1rem;
+				border: 1px solid #dee2e6;
+				background: #f8f9fa;
+			}
+
+			.coordinate-fields,
+			.ping-actions {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				gap: 0.75rem;
+			}
+
+			.coordinate-field {
+				display: grid;
+				gap: 0.35rem;
+			}
+
+			.coordinate-field label {
+				font-weight: 600;
+			}
+
+			.coordinate-field input {
+				width: 12rem;
+				max-width: 100%;
+				padding: 0.55rem;
+				border: 1px solid #adb5bd;
+				border-radius: 0.25rem;
+				font: inherit;
+			}
+
+			.ping-actions button {
+				padding: 0.6rem 0.9rem;
+				border: 1px solid #0d6efd;
+				border-radius: 0.25rem;
+				background: #0d6efd;
+				color: #fff;
+				font: inherit;
+				cursor: pointer;
+			}
+
+			.ping-actions .button-secondary {
+				border-color: #6c757d;
+				background: #6c757d;
+			}
+
+			.ping-actions button:disabled {
+				opacity: 0.6;
+				cursor: not-allowed;
+			}
+
+			.ping-error {
+				flex-basis: 100%;
+				margin: 0;
+				color: #842029;
+			}
+
+			.map-frame {
+				height: min(70vh, 640px);
+				min-height: 400px;
+				border: 1px solid #dee2e6;
+			}
+
+			.leaflet-container {
+				width: 100%;
+				height: 100%;
+			}
+
+			.load-error {
+				padding: 1rem;
+				color: #842029;
+				background: #f8d7da;
+			}
+
+			footer {
+				padding: 1.25rem;
+				text-align: center;
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<h1>react-leaflet-d3</h1>
+			<p>
+				React wrappers for <a href="https://github.com/Asymmetrik/leaflet-d3">@asymmetrik/leaflet-d3</a>,
+				a collection of D3.js visualizations for Leaflet.
+			</p>
+			<a href="https://github.com/mhasbie/react-leaflet-d3">GitHub</a>
+			&middot;
+			<a href="https://www.npmjs.com/package/react-leaflet-d3">npm</a>
+		</header>
+		<main>
+			<div id="container"></div>
+		</main>
+		<footer>&copy; M. Hasbie 2026</footer>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.10/babel.min.js"></script>
+		<script src="./data.js"></script>
+		<script type="text/babel" data-type="module" src="App.jsx"></script>
+	</body>
+</html>

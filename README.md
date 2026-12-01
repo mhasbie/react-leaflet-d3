@@ -7,6 +7,8 @@
 
 React wrappers for [@asymmetrik/leaflet-d3](https://github.com/Asymmetrik/leaflet-d3), a collection of D3.js visualizations for Leaflet.
 
+Try the [live demo](https://mhasbie.github.io/react-leaflet-d3/).
+
 Compatible with React 18 or 19 and React Leaflet 4 or 5.
 
 ## Installation
