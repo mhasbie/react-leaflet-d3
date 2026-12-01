@@ -10,7 +10,12 @@
 		"clean:lib": "node -e \"require('fs').rmSync('lib', { recursive: true, force: true })\"",
 		"compile:lib": "babel src --out-dir lib",
 		"prepublishOnly": "npm run build",
-		"test": "jest"
+		"test": "jest",
+		"test:unit": "jest",
+		"test:e2e:build": "webpack --config webpack.e2e.config.js",
+		"test:e2e:server": "node tests/e2e/server.js",
+		"test:e2e": "playwright test",
+		"test:all": "npm run test:unit && npm run test:e2e"
 	},
 	"repository": {
 		"type": "git",
@@ -44,6 +49,8 @@
 		"@babel/core": "^7.28.5",
 		"@babel/preset-env": "^7.28.5",
 		"@babel/preset-react": "^7.28.5",
+		"@playwright/test": "^1.65.1",
+		"@testing-library/dom": "^10.4.2",
 		"@testing-library/react": "^16.3.0",
 		"babel-jest": "^29.7.0",
 		"babel-loader": "^10.0.0",

@@ -35,15 +35,15 @@ describe('PingLayer', () => {
 		expect(mapRef.current.hasLayer(layer)).toBe(false);
 	});
 
-	it('forwards ping() calls to the Leaflet layer', () => {
+	it('forwards ping() calls and custom classes to the Leaflet layer', () => {
 		const pingRef = createRef();
 		renderOnMap(<PingLayer ref={pingRef} />, () => {});
 		const spyPing = jest.spyOn(pingRef.current.leafletElement, 'ping');
 
 		act(() => {
-			pingRef.current.ping([0, 0]);
+			pingRef.current.ping([0, 0], 'custom-ping');
 		});
 
-		expect(spyPing).toHaveBeenCalledWith([0, 0], undefined);
+		expect(spyPing).toHaveBeenCalledWith([0, 0], 'custom-ping');
 	});
 });

@@ -22,6 +22,9 @@ describe('HexbinLayer', () => {
 			type: 'FeatureCollection',
 			features: [
 				{ type: 'Feature', geometry: { type: 'Point', coordinates: [101, 3] } },
+				null,
+				{ type: 'Feature', geometry: null },
+				{ type: 'Feature' },
 				{ type: 'Feature', geometry: { type: 'LineString', coordinates: [[101, 3], [102, 4]] } }
 			]
 		};
@@ -40,5 +43,19 @@ describe('HexbinLayer', () => {
 		wrapper.unmount();
 
 		expect(mapRef.current.hasLayer(layer)).toBe(false);
+	});
+
+	it('adds an empty dataset without passing non-point features to Leaflet D3', () => {
+		const layerRef = createRef();
+		render(
+			<MapContainer center={[0, 0]} zoom={2} style={{ height: 400, width: 400 }}>
+				<HexbinLayer
+					ref={layerRef}
+					data={{ type: 'FeatureCollection', features: [{ type: 'Feature', geometry: { type: 'LineString' } }] }}
+				/>
+			</MapContainer>
+		);
+
+		expect(layerRef.current.leafletElement.data()).toEqual([]);
 	});
 });
