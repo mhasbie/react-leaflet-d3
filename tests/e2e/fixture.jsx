@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LayersControl, MapContainer, useMap } from 'react-leaflet';
-import { HexbinLayer, PingLayer } from '../../src';
+import { HexbinLayer, PingLayer } from '../../dist/react-leaflet-d3.esm.mjs';
 import 'leaflet/dist/leaflet.css';
 import './fixture.css';
 

@@ -7,6 +7,7 @@ config.externals = {
 	debug: 'debug',
 	leaflet: 'leaflet',
 	'react-leaflet': 'react-leaflet',
+	'@react-leaflet/core': '@react-leaflet/core',
 	react: 'react'
 };
 config.output = {

@@ -3,6 +3,7 @@ react-leaflet-d3 Changelog
 
 ## 3.0.2
 
+* Externalize `@react-leaflet/core` from the published bundles and declare it as a peer dependency to preserve the shared Leaflet context
 * Add a GitHub Pages demo with embedded Hexbin and Ping CodePen examples
 * Add installation, usage, and HexbinLayer/PingLayer option documentation to the GitHub Pages demo
 * Document missing `colorDomain`, `radiusDomain`, `tooltip`, and `radiusScaleFactor` options in README
