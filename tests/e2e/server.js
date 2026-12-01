@@ -10,6 +10,18 @@ const files = {
 	'/fixture.js': {
 		path: path.join(__dirname, 'dist', 'fixture.js'),
 		contentType: 'text/javascript; charset=utf-8'
+	},
+	'/demo': {
+		path: path.join(__dirname, '..', '..', 'docs', 'index.html'),
+		contentType: 'text/html; charset=utf-8'
+	},
+	'/demo.bundle.js': {
+		path: path.join(__dirname, '..', '..', 'docs', 'demo.bundle.js'),
+		contentType: 'text/javascript; charset=utf-8'
+	},
+	'/data.js': {
+		path: path.join(__dirname, '..', '..', 'docs', 'data.js'),
+		contentType: 'text/javascript; charset=utf-8'
 	}
 };
 

@@ -98,6 +98,8 @@ Call `pingRef.current.ping(coordinates, cssClassName)` to add pings. Coordinates
 
 Run the unit tests with `npm run test:unit` and the browser tests with `npm run test:e2e`. The Playwright tests require Chromium; install it with `npx playwright install chromium`. Run both suites with `npm run test:all`.
 
+Run `npm run build:demo` to regenerate the bundle served by GitHub Pages after changing the demo source.
+
 ## Releases
 
 Merging a pull request into `master` runs the release workflow. Before merging a release PR, update the version in both `package.json` and `package-lock.json`. The workflow uses that version to stage the package on npm and create the GitHub Release tag (`v<version>`), and stops if the tag already exists. The GitHub Release is created when staging succeeds; the npm version is not publicly available until it is approved.
