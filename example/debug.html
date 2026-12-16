@@ -62,7 +62,7 @@
 		<main>
 			<h1>react-leaflet-d3 source debug</h1>
 			<p>
-				Loads <code>HexbinLayer.js</code> and <code>PingLayer.js</code> directly from
+				Loads <code>HexbinLayer.jsx</code> and <code>PingLayer.jsx</code> directly from
 				<code>src/</code>. Serve the repository root over HTTP before opening this page.
 			</p>
 			<div class="controls">
@@ -160,8 +160,8 @@
 
 			async function start() {
 				const [{ default: HexbinLayer }, { default: PingLayer }] = await Promise.all([
-					loadSourceModule('HexbinLayer.js'),
-					loadSourceModule('PingLayer.js')
+					loadSourceModule('HexbinLayer.jsx'),
+					loadSourceModule('PingLayer.jsx')
 				]);
 				createRoot(document.getElementById('root')).render(
 					React.createElement(DebugApp, { HexbinLayer, PingLayer })

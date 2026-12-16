@@ -23,6 +23,8 @@ Compatible with React 18 or 19 and React Leaflet 4 or 5.
 npm install react-leaflet-d3 react react-dom react-leaflet leaflet d3 d3-hexbin
 ```
 
+There is no UMD/global build. For browser use without a bundler, load the ESM bundle via an import map or an `+esm` CDN URL, as in the [standalone React-Leaflet v5 examples](./example/hexbin_react-leaflet-v5.html).
+
 Customize the visualization styles using the [Leaflet D3 CSS guidance](https://github.com/bluehalo/leaflet-d3#styling).
 
 ## Usage
@@ -100,7 +102,7 @@ Call `pingRef.current.ping(coordinates, cssClassName)` to add pings. Coordinates
 
 ## Tests
 
-Run the unit tests with `npm run test:unit` and the browser tests with `npm run test:e2e`. The Playwright tests require Chromium; install it with `npx playwright install chromium`. Run both suites with `npm run test:all`.
+Unit tests run with Vitest and React Testing Library. Run the unit tests with `npm run test:unit` and the browser tests with `npm run test:e2e`. The Playwright tests require Chromium; install it with `npx playwright install chromium`. Run both suites with `npm run test:all`.
 
 Run `npm run build:demo` to regenerate the bundle served by GitHub Pages after changing the demo source.
 
