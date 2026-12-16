@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { LayersControl, MapContainer, useMap } from 'react-leaflet';
-import { HexbinLayer, PingLayer } from '../../dist/react-leaflet-d3.esm.mjs';
-import 'leaflet/dist/leaflet.css';
-import './fixture.css';
+// Ensure d3-selection is augmented with .transition(), which bundlers
+// would otherwise drop as an unused export of the d3 ESM bundle.
+import 'd3-transition';
+import { HexbinLayer, PingLayer } from '../../dist/index.js';
 
 const data = {
 	type: 'FeatureCollection',

@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MapContainer, TileLayer, useMap } from 'react-leaflet';
-import { HexbinLayer, PingLayer } from '../src';
-import 'leaflet/dist/leaflet.css';
+// Ensure d3-selection is augmented with .transition(), which bundlers
+// would otherwise drop as an unused export of the d3 ESM bundle.
+import 'd3-transition';
+import { HexbinLayer, PingLayer } from '../dist/index.js';
 
 const randomCoordinates = [
 	[101.448205, 2.935403],

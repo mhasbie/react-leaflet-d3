@@ -1,4 +1,5 @@
 import React, { createRef, useEffect } from 'react';
+import { describe, expect, it, vi } from 'vitest';
 import { act, render } from '@testing-library/react';
 import { MapContainer, useMap } from 'react-leaflet';
 import { PingLayer } from '../src';
@@ -38,7 +39,7 @@ describe('PingLayer', () => {
 	it('forwards ping() calls and custom classes to the Leaflet layer', () => {
 		const pingRef = createRef();
 		renderOnMap(<PingLayer ref={pingRef} />, () => {});
-		const spyPing = jest.spyOn(pingRef.current.leafletElement, 'ping');
+		const spyPing = vi.spyOn(pingRef.current.leafletElement, 'ping');
 
 		act(() => {
 			pingRef.current.ping([0, 0], 'custom-ping');

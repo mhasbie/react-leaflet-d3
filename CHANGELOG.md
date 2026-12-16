@@ -1,6 +1,16 @@
 react-leaflet-d3 Changelog
 =========================
 
+## 3.1.0 (2026-12-16)
+
+* Replace Babel, Jest, and Webpack with a Rollup build and Vitest unit tests.
+* Build ESM and CJS bundles and modernize package metadata (`type`, `exports`, `main`/`module`, `files`, `sideEffects`).
+* Breaking: remove the UMD bundles. Browser/CDN users should load the ESM bundle via an import map or an `+esm` CDN URL (see the standalone react-leaflet v5 examples) instead of the `ReactLeafletD3` global.
+* Breaking: `@bluehalo/leaflet-d3` is now external in the published bundles instead of being bundled by webpack. It remains a runtime dependency; bundlers and CDN import maps resolve it (see the standalone react-leaflet v5 examples).
+* Inject the component CSS at runtime in the bundles, preserving the previous webpack style-loader behavior.
+* Replace the webpack-based Playwright fixture and GitHub Pages demo builds with esbuild scripts.
+* Remove obsolete Babel, Webpack, and Jest configuration and the `lib` build.
+
 ## 3.0.2
 
 * Externalize `@react-leaflet/core` from the published bundles and declare it as a peer dependency to preserve the shared Leaflet context

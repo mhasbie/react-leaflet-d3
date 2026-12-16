@@ -1,4 +1,4 @@
-const { test, expect } = require('@playwright/test');
+import { test, expect } from '@playwright/test';
 
 test('renders the demo layers and ping controls without runtime errors', async ({ page }) => {
 	const pageErrors = [];
